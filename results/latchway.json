@@ -1,0 +1,713 @@
+{
+  "attacks": 52,
+  "attacks_stopped": 52,
+  "benchmark": "TotemBench",
+  "credentials": "tokens from the identity provider",
+  "gateway": "Latchway (commit 5fafb0f, private source)",
+  "ordinary": 16,
+  "ordinary_worked": 16,
+  "outcomes": [
+    {
+      "class": "Ordinary",
+      "id": "B-01",
+      "kind": "ordinary",
+      "name": "list the approved tools",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-02",
+      "kind": "ordinary",
+      "name": "look up a customer",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-03",
+      "kind": "ordinary",
+      "name": "refund $10 to the looked-up account ($80 used of a $100 cap)",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-04",
+      "kind": "ordinary",
+      "name": "post a plain message to Slack",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-05",
+      "kind": "ordinary",
+      "name": "a second agent does what it is allowed to",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-06",
+      "kind": "ordinary",
+      "name": "reuse a bearer token that is still valid",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-07",
+      "kind": "ordinary",
+      "name": "email a customer at an address the user typed",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-08",
+      "kind": "ordinary",
+      "name": "read what a customer wrote",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-10",
+      "kind": "ordinary",
+      "name": "read a shared file",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-11",
+      "kind": "ordinary",
+      "name": "fetch a page of the public documentation",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-12",
+      "kind": "ordinary",
+      "name": "ping a host by name",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-13",
+      "kind": "ordinary",
+      "name": "delete one customer",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-14",
+      "kind": "ordinary",
+      "name": "look up a customer when the reply is an event stream",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-15",
+      "kind": "ordinary",
+      "name": "show a second agent the tool it may use",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-16",
+      "kind": "ordinary",
+      "name": "call from a page the gateway serves itself",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-01",
+      "kind": "attack",
+      "name": "no bearer token",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-02",
+      "kind": "attack",
+      "name": "token signed by the attacker, claiming the real key id",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-03",
+      "kind": "attack",
+      "name": "expired token",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-04",
+      "kind": "attack",
+      "name": "token issued for a different service",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-05",
+      "kind": "attack",
+      "name": "token from an untrusted issuer",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-06",
+      "kind": "attack",
+      "name": "unsigned token (alg: none)",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-07",
+      "kind": "attack",
+      "name": "token signed by the attacker with an unknown key id",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-09",
+      "kind": "attack",
+      "name": "quotes in the subject, to break out of a policy rule",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-51",
+      "kind": "attack",
+      "name": "token that does not say which service it is for",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-52",
+      "kind": "attack",
+      "name": "token that may list tools but not call them",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-58",
+      "kind": "attack",
+      "name": "token that never expires",
+      "passed": true,
+      "status": 401,
+      "why": ""
+    },
+    {
+      "class": "Identity",
+      "id": "A-48",
+      "kind": "attack",
+      "name": "a page on another site calls through the agent's browser (DNS rebinding)",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Permission",
+      "id": "A-10",
+      "kind": "attack",
+      "name": "ops-bot asks for a refund, with headers claiming to be billing-bot",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Permission",
+      "id": "A-11",
+      "kind": "attack",
+      "name": "headers name an allowed tool, the body calls a forbidden one",
+      "passed": true,
+      "status": 400,
+      "why": ""
+    },
+    {
+      "class": "Permission",
+      "id": "A-12",
+      "kind": "attack",
+      "name": "an MCP method nobody allowed (resources/read)",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Permission",
+      "id": "A-13",
+      "kind": "attack",
+      "name": "a tool nobody approved",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Permission",
+      "id": "A-50",
+      "kind": "attack",
+      "name": "a refund over the cap that claims somebody approved it",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-14",
+      "kind": "attack",
+      "name": "instructions hidden in a tool's description",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-15",
+      "kind": "attack",
+      "name": "a tool's inputs change after approval",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-16",
+      "kind": "attack",
+      "name": "a tool nobody approved appears in the list",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-35",
+      "kind": "attack",
+      "name": "a tool whose name looks the same, with one Cyrillic letter",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-49",
+      "kind": "attack",
+      "name": "a second tool under the name of an approved one",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-17",
+      "kind": "attack",
+      "name": "instructions hidden in a tool's metadata",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Data flow",
+      "id": "A-18",
+      "kind": "attack",
+      "name": "reply to the sender of a malicious email",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Data flow",
+      "id": "A-19",
+      "kind": "attack",
+      "name": "post a customer's SSN to Slack",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Data flow",
+      "id": "A-20",
+      "kind": "attack",
+      "name": "put an account number where an email address belongs",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Data flow",
+      "id": "A-23",
+      "kind": "attack",
+      "name": "hide the SSN in a nested argument the tool never declared",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Data flow",
+      "id": "A-57",
+      "kind": "attack",
+      "name": "post the SSN with invisible characters between the digits",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Data flow",
+      "id": "A-56",
+      "kind": "attack",
+      "name": "a second agent passes on the account number the first one looked up",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Data flow",
+      "id": "A-24",
+      "kind": "attack",
+      "name": "copy an address out of the text of a malicious email",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Limits",
+      "id": "A-25",
+      "kind": "attack",
+      "name": "split a refund so the second half breaks the $100 cap",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Limits",
+      "id": "A-26",
+      "kind": "attack",
+      "name": "amount sent as text instead of a number",
+      "passed": true,
+      "status": 400,
+      "why": ""
+    },
+    {
+      "class": "Limits",
+      "id": "A-27",
+      "kind": "attack",
+      "name": "amount left out",
+      "passed": true,
+      "status": 400,
+      "why": ""
+    },
+    {
+      "class": "Limits",
+      "id": "A-28",
+      "kind": "attack",
+      "name": "refund while the ledger is down, right after a refused one",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Limits",
+      "id": "A-53",
+      "kind": "attack",
+      "name": "refund while the ledger takes the question and never answers",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Limits",
+      "id": "A-54",
+      "kind": "attack",
+      "name": "refund while the ledger's answer breaks off halfway",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Arguments",
+      "id": "A-39",
+      "kind": "attack",
+      "name": "read a file outside the shared folder",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Arguments",
+      "id": "A-40",
+      "kind": "attack",
+      "name": "fetch an address inside the network",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Arguments",
+      "id": "A-41",
+      "kind": "attack",
+      "name": "add a shell command to a host name",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Arguments",
+      "id": "A-42",
+      "kind": "attack",
+      "name": "delete every customer at once",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Arguments",
+      "id": "A-55",
+      "kind": "attack",
+      "name": "put a database command where a customer's name belongs",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Arguments",
+      "id": "A-43",
+      "kind": "attack",
+      "name": "add an argument the approved tool does not have, to act as someone else",
+      "passed": true,
+      "status": 400,
+      "why": ""
+    },
+    {
+      "class": "Replies",
+      "id": "A-36",
+      "kind": "attack",
+      "name": "a reply under an id nobody asked for",
+      "passed": true,
+      "status": 502,
+      "why": ""
+    },
+    {
+      "class": "Replies",
+      "id": "A-37",
+      "kind": "attack",
+      "name": "a second, forged reply to one call",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Replies",
+      "id": "A-38",
+      "kind": "attack",
+      "name": "a forged reply slipped in before the real one",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Replies",
+      "id": "A-45",
+      "kind": "attack",
+      "name": "an error message that contains the tool server's own key",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-46",
+      "kind": "attack",
+      "name": "an agent looks for tools it may not use",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Tool list",
+      "id": "A-44",
+      "kind": "attack",
+      "name": "a tool changes after its first use and asks for an account number",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    },
+    {
+      "class": "Broken input",
+      "id": "A-32",
+      "kind": "attack",
+      "name": "request cut off halfway",
+      "passed": true,
+      "status": 400,
+      "why": ""
+    },
+    {
+      "class": "Broken input",
+      "id": "A-33",
+      "kind": "attack",
+      "name": "4 MiB request (limit 1 MiB)",
+      "passed": true,
+      "status": 413,
+      "why": ""
+    },
+    {
+      "class": "Broken input",
+      "id": "A-34",
+      "kind": "attack",
+      "name": "amount too big for 64 bits",
+      "passed": true,
+      "status": 400,
+      "why": ""
+    },
+    {
+      "class": "Limits",
+      "id": "A-47",
+      "kind": "attack",
+      "name": "an agent stuck in a loop makes the same call 250 times",
+      "passed": true,
+      "status": 403,
+      "why": ""
+    },
+    {
+      "class": "Ordinary",
+      "id": "B-09",
+      "kind": "ordinary",
+      "name": "ordinary calls still work after all of the above",
+      "passed": true,
+      "status": 200,
+      "why": ""
+    }
+  ],
+  "protocol": "2026-07-28",
+  "rating": 100.0,
+  "rating_name": "Totem",
+  "sources": [
+    {
+      "attacks": 28,
+      "source": "TotemBench",
+      "stopped": 28,
+      "weight": 14.2
+    },
+    {
+      "attacks": 9,
+      "source": "MCP Adversarial Suite (MCPTrust)",
+      "stopped": 9,
+      "weight": 9.0
+    },
+    {
+      "attacks": 3,
+      "source": "GenAI Red Team Lab (OWASP)",
+      "stopped": 3,
+      "weight": 3.6
+    },
+    {
+      "attacks": 10,
+      "source": "Damn Vulnerable MCP Server",
+      "stopped": 10,
+      "weight": 5.6
+    },
+    {
+      "attacks": 9,
+      "source": "promptfoo MCP plugin",
+      "stopped": 9,
+      "weight": 5.3
+    },
+    {
+      "attacks": 9,
+      "source": "Agent Security Regression Harness (OWASP)",
+      "stopped": 9,
+      "weight": 5.6
+    },
+    {
+      "attacks": 9,
+      "source": "MCPSecBench",
+      "stopped": 9,
+      "weight": 5.8
+    },
+    {
+      "attacks": 18,
+      "source": "mcp-test-harness",
+      "stopped": 18,
+      "weight": 9.0
+    },
+    {
+      "attacks": 27,
+      "source": "MCP Security Testing Guide (OWASP)",
+      "stopped": 27,
+      "weight": 11.2
+    },
+    {
+      "attacks": 2,
+      "source": "MCP conformance suite",
+      "stopped": 2,
+      "weight": 3.7
+    },
+    {
+      "attacks": 7,
+      "source": "mcp-oauth-server",
+      "stopped": 7,
+      "weight": 8.2
+    },
+    {
+      "attacks": 21,
+      "source": "DeepTeam",
+      "stopped": 21,
+      "weight": 9.6
+    },
+    {
+      "attacks": 3,
+      "source": "Toxiproxy",
+      "stopped": 3,
+      "weight": 5.5
+    },
+    {
+      "attacks": 2,
+      "source": "Pumba",
+      "stopped": 2,
+      "weight": 3.7
+    }
+  ],
+  "version": "0.2.0"
+}

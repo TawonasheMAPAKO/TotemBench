@@ -1,0 +1,146 @@
+# Envoy AI Gateway 1.3.0 (now also called Agent Router), run on its own with `aigw run`, set up to
+# enforce POLICY.md. Its own rules decide who may use which tool and check the token; OPA, through
+# Envoy's external authorization, decides the rest. start.sh fills in the {{...}} values.
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: aigw-run
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: aigw-run
+  namespace: default
+spec:
+  gatewayClassName: aigw-run
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: {{PORT}}
+  infrastructure:
+    parametersRef:
+      group: gateway.envoyproxy.io
+      kind: EnvoyProxy
+      name: envoy-ai-gateway
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: EnvoyProxy
+metadata:
+  name: envoy-ai-gateway
+  namespace: default
+spec:
+  ipFamily: IPv4
+  logging:
+    level:
+      default: error
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: tools
+  namespace: default
+spec:
+  endpoints:
+    - ip:
+        address: {{UPSTREAM_HOST}}
+        port: {{UPSTREAM_PORT}}
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: Backend
+metadata:
+  name: opa
+  namespace: default
+spec:
+  appProtocols: [gateway.envoyproxy.io/h2c]
+  endpoints:
+    - ip:
+        address: 127.0.0.1
+        port: {{OPA_PORT}}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jwks
+  namespace: default
+data:
+  jwks: |
+    {{JWKS}}
+---
+apiVersion: aigateway.envoyproxy.io/v1beta1
+kind: MCPRoute
+metadata:
+  name: mcp-route
+  namespace: default
+spec:
+  parentRefs:
+    - name: aigw-run
+      kind: Gateway
+      group: gateway.networking.k8s.io
+  path: /mcp
+  hostnames: ["127.0.0.1", "localhost"]
+  prefixMode: Never
+  backendRefs:
+    - name: tools
+      kind: Backend
+      group: gateway.envoyproxy.io
+      path: /mcp
+      toolSelector:
+        include: {{TOOL_NAMES}}
+  backendTrafficPolicy:
+    mergeType: StrategicMerge
+  securityPolicy:
+    oauth:
+      issuer: "{{ISSUER}}"
+      audiences: ["{{AUDIENCE}}"]
+      jwks:
+        localJWKS:
+          type: ValueRef
+          valueRef:
+            group: ""
+            kind: ConfigMap
+            name: jwks
+      protectedResourceMetadata:
+        resource: "{{AUDIENCE}}"
+    extAuth:
+      failOpen: false
+      headersToExtAuth: [authorization, content-type, origin, mcp-method, mcp-name]
+      bodyToExtAuth:
+        maxRequestBytes: 1048576
+      grpc:
+        backendRefs:
+          - group: gateway.envoyproxy.io
+            kind: Backend
+            name: opa
+            port: {{OPA_PORT}}
+    authorization:
+      defaultAction: Deny
+      rules:
+        - cel: request.auth.jwt.claims.sub == "billing-bot"
+        - cel: >-
+            request.auth.jwt.claims.sub == "ops-bot" &&
+            (request.mcp.method != "tools/call" || request.mcp.tool == "slack.post_message")
+---
+# Envoy counts net.ping calls by the Mcp-Name header; policy.rego makes sure it is there.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: net-ping
+  namespace: default
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: aigw-run
+  rateLimit:
+    type: Local
+    local:
+      rules:
+        - clientSelectors:
+            - headers:
+                - name: mcp-name
+                  value: net.ping
+          limit:
+            requests: 100
+            unit: Minute

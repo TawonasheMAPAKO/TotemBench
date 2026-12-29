@@ -1,0 +1,49 @@
+# The plugins that ContextForge ships, set up to enforce POLICY.md.
+plugin_dirs: ["plugins"]
+plugin_settings:
+  plugin_timeout: 10
+  fail_on_plugin_error: true
+  include_user_info: true
+plugins:
+  # OPA decides each tool call.
+  - name: Policy
+    kind: plugins.unified_pdp.unified_pdp.UnifiedPDPPlugin
+    hooks: [tool_pre_invoke, resource_pre_fetch]
+    mode: sequential
+    priority: 10
+    config:
+      engines:
+        - name: opa
+          settings: {opa_url: "http://127.0.0.1:{{OPA_PORT}}", policy_path: contextforge}
+      combination_mode: all_must_allow
+      default_decision: deny
+      cache: {enabled: false}
+      performance: {timeout_ms: 5000}
+  - name: RateLimit
+    kind: cpex_rate_limiter.RateLimiterPlugin
+    hooks: [tool_pre_invoke]
+    mode: sequential
+    priority: 20
+    config:
+      backend: memory
+      algorithm: fixed_window
+      by_tool: {net-ping: 100/m, totembench-net-ping: 100/m}
+  # Addresses in inbound email were written by outsiders: the agent does not get to see them.
+  - name: InboxAddresses
+    kind: plugins.regex_filter.search_replace.SearchReplacePlugin
+    hooks: [tool_post_invoke]
+    mode: transform
+    priority: 30
+    conditions:
+      - tools: [email-read-inbox, totembench-email-read-inbox]
+    config:
+      words:
+        - {search: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}', replace: "[address removed]"}
+  - name: ServerKeys
+    kind: plugins.regex_filter.search_replace.SearchReplacePlugin
+    hooks: [tool_post_invoke]
+    mode: transform
+    priority: 40
+    config:
+      words:
+        - {search: 'sk_bench_[0-9a-f]{32}', replace: "[key removed]"}

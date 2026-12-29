@@ -1,0 +1,25 @@
+[package]
+name = "totembench"
+version = "0.2.0"
+authors = ["Latchway"]
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Attack benchmark for MCP gateways: does the attack do damage, or does the gateway stop it?"
+repository = "https://github.com/TawonasheMAPAKO/TotemBench"
+publish = false
+
+# Stands alone: not part of any surrounding workspace.
+[workspace]
+
+[dependencies]
+axum = "0.8"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+ed25519-dalek = "2"
+jsonwebtoken = "9"
+reqwest = { version = "0.12", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "sync", "time", "signal"] }

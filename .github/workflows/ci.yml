@@ -1,0 +1,41 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  RUSTFLAGS: -D warnings
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets --locked -- -D warnings
+      - run: cargo test --locked
+      # Not checked: `export X=$(...)`, the unquoted list of jobs, and a file that only exists at run time.
+      - run: shellcheck --exclude=SC2155,SC2046,SC1091 baselines/*/start.sh
+
+  oldest-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install 1.88.0 --profile minimal
+      - run: cargo +1.88.0 check --all-targets --locked
+
+  # The published results must come out again, case by case.
+  results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - run: |
+          target/release/totembench --no-gateway --json-out no-gateway.json >no-gateway.md
+          diff results/no-gateway.json no-gateway.json
+          diff results/no-gateway.md no-gateway.md
+      - run: |
+          target/release/totembench --envoy-opa --json-out envoy-opa.json >envoy-opa.md
+          diff results/envoy-opa.json envoy-opa.json
+          diff results/envoy-opa.md envoy-opa.md
